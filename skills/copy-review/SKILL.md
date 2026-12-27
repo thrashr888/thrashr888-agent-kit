@@ -9,9 +9,9 @@ allowed-tools: Read, Edit, Write, Bash, Grep, Glob
 Turn "this reads like AI wrote it" into a repeatable process: review, let the
 owner pick a voice, codify it as law, and gate future copy with a script.
 
-Run the stages in order. The order is the point — fixing before the owner
-picks a voice produces copy in *your* voice, which is the problem being
-solved.
+Run the stages in order: 1, 2, 2b, 3, 4. The order is the point — fixing
+before the owner picks a voice produces copy in *your* voice, which is the
+problem being solved.
 
 ## Stage 1 — Review and report. Do not fix.
 
@@ -35,6 +35,27 @@ entities). Read it against the tell list:
    description, or structured data; a page that never says the phrases a
    searcher would type for it (see `references/seo.md`)
 
+Then read the page as a whole. A page can pass every tell above and the
+script with zero findings and still read as machine-made, because the slop
+is in its shape:
+
+10. **More than one claim** — list every H1 and H2 on their own. If they
+    read like several pitches (a slogan per section), it fails. One claim
+    per page; other headings are plain labels.
+11. **Lists of three with a closer** — "X does A, Y does B, Z does C. You
+    decide what each one can touch." A tricolon plus a reassuring tag line.
+12. **Winks and scenes** — little scenes about the reader's day ("You were
+    getting coffee", "All while you slept").
+13. **Saying it twice** — an intro that restates its heading, a hero that
+    makes one point in two sentences.
+14. **Fine print as marketing** — hedges and caveats on a marketing page;
+    they belong in docs.
+15. **Substitution test** — if a competitor could paste the line on their
+    site unchanged, it isn't the owner's.
+16. **Inflated importance** — claims of significance with no specifics,
+    and tacked-on clauses that assert relevance (Wikipedia's "Signs of AI
+    writing" guide).
+
 Report findings ranked by how loudly they read machine-made, and say which
 sections are already clean. Stop there. The owner decides what changes.
 
@@ -49,6 +70,32 @@ sheet): Google (plain benefit), Vercel (clipped, stat-forward), HashiCorp
 The owner picks **per row**, not one voice for everything. The picks are
 data: they reveal that register scales with surface (headlines vs body vs
 methodology vs micro-copy usually want different voices).
+
+Put the table in a shared doc with a Pick dropdown per row (Current, A, B,
+C, D) so the owner can pick in place.
+
+## Stage 2b — Review the picks together before codifying
+
+Rows are picked one at a time, so the picks can clash once they sit side
+by side. Apply them to a draft, then read the whole surface top to bottom
+and check:
+
+- **Neighbours that share a shape.** Two adjacent intros that both open
+  "Each agent gets…", or six card titles stamped from one template.
+- **Promises that don't match their action.** A heading that says "Get
+  early access" over a button that says "Join beta waitlist".
+- **One word per thing.** The same object named two ways (bots, agents,
+  assistants) outside a deliberate headline.
+- **Register drift.** A sober label beside a playful one in the same run
+  of headings, or a voice the owner rejected everywhere else sneaking back.
+- **Audience fit.** Jargon a pick brought in that the reader won't know.
+- **The old tells, again.** Run the Stage 1 list and the script on the
+  combined draft: picks made one row at a time can re-create a tricolon or
+  a repeated head word.
+
+Report each clash with the two lines that clash and one fix, and let the
+owner choose. Only then go to Stage 3. The picks plus these fixes are what
+WRITING.md codifies.
 
 ## Stage 3 — Codify the voice as WRITING.md
 
@@ -86,6 +133,11 @@ density, repeated-head triples, and any terms from the vocabulary table
 still present. Run it even on copy you just wrote — the spec catches its
 own author, reliably. A human skim still matters afterward: the script
 knows yesterday's tells, the reader finds tomorrow's.
+
+For that skim, score the page 1–10 on directness, rhythm, trust,
+authenticity and density (from stop-slop). Under 35 of 50 goes back for
+another pass. Ask a model from another lab to do this read, so it isn't
+judged in the voice that wrote it.
 
 ## Hard-won specifics
 
